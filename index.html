@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برای مهلا ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Vazirmatn', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe0e9 50%, #ffd1dc 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #4a4a4a;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 25px;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 25px 30px;
+            box-shadow: 0 20px 40px rgba(255, 77, 109, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 92%;
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+
+        h1 { 
+            color: #ff4d6d; 
+            font-size: 24px; 
+            font-weight: 700;
+            margin: 0 0 5px 0;
+        }
+
+        .subtitle { 
+            color: #888; 
+            font-size: 13px; 
+            margin: 0 0 20px 0; 
+        }
+
+        /* صفحه ورود */
+        #login-screen input {
+            padding: 12px;
+            font-size: 20px;
+            border: 2px solid rgba(255, 179, 193, 0.5);
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            text-align: center;
+            outline: none;
+            width: 70%;
+            margin-bottom: 20px;
+            color: #ff4d6d;
+        }
+
+        #login-screen button {
+            padding: 12px 40px;
+            background: linear-gradient(45deg, #ff4d6d, #ff758c);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        /* محتوای اصلی */
+        #main-content {
+            display: none;
+            opacity: 0;
+        }
+        
+        #main-content.show {
+            display: block;
+            animation: fadeIn 0.6s forwards;
+        }
+
+        /* تایمر */
+        .timer-box {
+            background: rgba(255, 240, 243, 0.9);
+            padding: 12px;
+            border-radius: 15px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(255, 179, 193, 0.4);
+        }
+        
+        .timer-label { margin: 0 0 5px 0; font-size: 13px; color: #666; }
+        
+        .timer-display {
+            font-weight: 700;
+            color: #ff4d6d;
+            font-size: 16px;
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            direction: rtl;
+        }
+
+        /* پلیر موزیک */
+        .player {
+            background: rgba(248, 249, 250, 0.9);
+            border-radius: 15px;
+            padding: 12px;
+            margin-bottom: 18px;
+        }
+        
+        .song-info { font-size: 14px; margin-bottom: 8px; font-weight: 500; color: #444; }
+        audio { width: 100%; height: 36px; }
+
+        /* بخش شعر */
+        .poem-box {
+            font-size: 15px;
+            line-height: 26px;
+            color: #444;
+            background: rgba(255, 252, 253, 0.8);
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid #ff4d6d;
+            text-align: center;
+        }
+        
+        .poem-line { margin-bottom: 6px; }
+        .poem-author {
+            margin: 10px 0 0 0; 
+            font-size: 11px; 
+            color: #ff4d6d; 
+            text-align: left;
+        }
+
+        /* دکمه قلب ری‌اکشن */
+        .reaction-zone { margin-top: 15px; }
+        .heart-btn {
+            font-size: 26px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            animation: heartbeat 1.2s infinite;
+            outline: none;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        
+        #thank-you-msg {
+            font-size: 13px;
+            color: #ff4d6d;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* انیمیشن‌ها */
+        .magic-heart, .flower {
+            position: absolute;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        .magic-heart { animation: floatUp 1s ease-out forwards; }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-60px) scale(0.5); opacity: 0; }
+        }
+        .flower { top: -30px; animation: fallAndRotate linear forwards; }
+        @keyframes fallAndRotate {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0.7; }
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    </style>
+</head>
+<body>
+
+<!-- صفحه ورود -->
+<div class="container" id="login-screen">
+    <h1>برای مَهلا... ✨</h1>
+    <input type="text" id="password-input" style="-webkit-text-security: disc; text-security: disc;" autocomplete="off" inputmode="numeric">
+    <button onclick="checkPassword()">ورود به دنیای من</button>
+</div>
+
+<!-- محتوای اصلی -->
+<div class="container" id="main-content">
+    <!-- تغییر این بخش به درخواست شما -->
+    <h1>سلام گوگولی من 🌸</h1>
+    <div class="subtitle">خیلی خوشحالم که اینجایی</div>
+
+    <!-- بخش تایمر -->
+    <div class="timer-box">
+        <p class="timer-label">مدت زمان آشنایی با شما</p>
+        <div class="timer-display" id="timer">در حال محاسبه...</div>
+    </div>
+
+    <!-- بخش موزیک پلیر -->
+    <div class="player">
+        <div class="song-info">🎵 زیبا رحیمی - ای عشق</div>
+        <audio controls id="myAudio">
+            <source src="Ziba Rahimi Ey Eshgh.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- بخش شعر سعدی -->
+    <div class="poem-box">
+        <div class="poem-line">یک روز به شیدایی در زلف تو آویزم</div>
+        <div class="poem-line">زان دو لب شیرینت صد شور برانگیزم</div>
+        <div class="poem-line" style="margin-top: 8px;">گر قصد جفا داری اینک من و اینک سر</div>
+        <div class="poem-line">ور راه وفا داری جان در قدمت ریزم...</div>
+        <p class="poem-author">— سعدی</p>
+    </div>
+
+    <!-- دکمه قلب ری‌اکشن -->
+    <div class="reaction-zone">
+        <button class="heart-btn" onclick="triggerReaction()">❤️</button>
+        <div id="thank-you-msg">مرسی که به دنیای من اومدی... ✨🌸</div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('mousemove', function(e) { if(Math.random() > 0.94) createMagicHeart(e.clientX, e.clientY); });
+    document.addEventListener('touchstart', function(e) { createMagicHeart(e.touches[0].clientX, e.touches[0].clientY); });
+
+    function createMagicHeart(x, y) {
+        const heart = document.createElement('div');
+        heart.classList.add('magic-heart');
+        heart.innerText = '❤️';
+        heart.style.left = x + 'px';
+        heart.style.top = y + 'px';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1000);
+    }
+
+    function checkPassword() {
+        const input = document.getElementById('password-input').value;
+        if(input === "1385") {
+            spawnElements(['🌸', '🌹', '✨', '💖'], 70);
+            setTimeout(() => {
+                document.getElementById('login-screen').style.display = 'none';
+                const mainContent = document.getElementById('main-content');
+                mainContent.classList.add('show');
+                document.getElementById('myAudio').play().catch(err => console.log("Auto-play prevented"));
+                startTimer();
+            }, 600);
+        } else {
+            const inputField = document.getElementById('password-input');
+            inputField.style.animation = 'shake 0.3s';
+            setTimeout(() => inputField.style.animation = '', 300);
+            alert("رمز عبور اشتباه است، مهلا جان 😉");
+        }
+    }
+
+    function spawnElements(assets, count) {
+        for (let i = 0; i < count; i++) {
+            setTimeout(() => {
+                const el = document.createElement('div');
+                el.classList.add('flower');
+                el.innerText = assets[Math.floor(Math.random() * assets.length)];
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                el.style.fontSize = (Math.random() * 18 + 12) + 'px';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 5000);
+            }, i * 50);
+        }
+    }
+
+    function triggerReaction() {
+        document.getElementById('thank-you-msg').style.display = 'block';
+        spawnElements(['❤️', '💖', '✨'], 30);
+    }
+
+    const startTime = new Date(Date.now() - (2 * 24 * 60 * 60 * 1000));
+
+    function startTimer() {
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startTime;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('timer').innerHTML = 
+                `<span>${days} روز</span> و <span>${hours} ساعت</span> و <span>${minutes} دقیقه</span> و <span>${seconds} ثانیه</span>`;
+        }
+        updateTimer();
+        setInterval(updateTimer, 1000);
+    }
+</script>
+</body>
+</html>
